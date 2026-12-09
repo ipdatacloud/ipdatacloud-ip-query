@@ -623,7 +623,7 @@ a.hero-tag:hover .tag-arrow{transform:translate(2px,-2px);opacity:1}
         </div>
         <div class="head-tools">
           <span class="state-badge" id="stateBadge">空态</span>
-          <span class="head-note">GET /v2/githup_query</span>
+          <span class="head-note">GET /v2/mcp_query</span>
         </div>
       </div>
       <div class="panel-body">
@@ -685,7 +685,7 @@ a.hero-tag:hover .tag-arrow{transform:translate(2px,-2px);opacity:1}
           <span class="fn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
           <div class="fn-body">
             <strong>字段空值说明</strong>
-            <p>响应 <code>data</code> 中部分字段返回空字符串，为对应精度字段的占位值，接口 <code>code</code> 仍为 0，属正常响应，不代表接口返回错误。区县、街道等细分字段按套餐覆盖范围提供；如需完整字段与更高定位精度，可在 IP数据云 官网选择对应套餐升级。</p>
+            <p>响应 <code>data</code> 中部分字段返回空字符串，为对应精度字段的占位值，接口 <code>code</code> 仍为 200，属正常响应，不代表接口返回错误。区县、街道等细分字段按套餐覆盖范围提供；如需完整字段与更高定位精度，可在 IP数据云 官网选择对应套餐升级。</p>
             <a class="fn-link" href="https://www.ipdatacloud.com/?utm-source=github&amp;utm-keyword=?5756" target="_blank" rel="noopener noreferrer" data-official-site>查看套餐与升级<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
           </div>
         </div>
@@ -698,13 +698,13 @@ a.hero-tag:hover .tag-arrow{transform:translate(2px,-2px);opacity:1}
       <div class="panel-head">
         <div>
           <div class="panel-title"><span class="panel-sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></svg></span><h2 id="examplesTitle">示例代码</h2></div>
-          <p class="panel-desc">按「GET /v2/githup_query」形态给出 cURL / JavaScript / Python 三种最小调用示例，并附 POST 等价写法。响应信封读取 <code>code</code> / <code>msg</code> / <code>data</code>，<code>code</code> 为 0 表示成功，非 0 表示失败。</p>
+          <p class="panel-desc">按「GET /v2/mcp_query」形态给出 cURL / JavaScript / Python 三种最小调用示例，并附 POST 等价写法。响应信封读取 <code>code</code> / <code>msg</code> / <code>data</code>，<code>code</code> 为 200 表示成功，其余表示失败。</p>
         </div>
       </div>
       <div class="panel-body">
         <div class="api-line">
           <span class="method get">GET</span>
-          <span class="endpoint">https://app.ipdatacloud.com/v2/githup_query</span>
+          <span class="endpoint">https://app.ipdatacloud.com/v2/mcp_query</span>
           <span class="params">查询参数：<code>ip</code> 必填 · <code>source</code> 必填（githup）· 免 API Key</span>
         </div>
 
@@ -720,21 +720,21 @@ a.hero-tag:hover .tag-arrow{transform:translate(2px,-2px);opacity:1}
           </div>
 
 <pre class="code-block" data-lang="curl"><code><span class="c-com"># GET 查询字符串：浏览器直连推荐用法</span>
-curl "https://app.ipdatacloud.com/v2/githup_query?source=githup&amp;ip=180.124.145.74"
+curl "https://app.ipdatacloud.com/v2/mcp_query?source=githup&amp;ip=180.124.145.74"
 
 <span class="c-com"># 服务端脚本可用 POST JSON 或表单提交相同参数</span>
-curl -X POST "https://app.ipdatacloud.com/v2/githup_query" \
+curl -X POST "https://app.ipdatacloud.com/v2/mcp_query" \
   -H "Content-Type: application/json" \
   -d '{"ip":"180.124.145.74","source":"githup"}'</code></pre>
 
 <pre class="code-block" data-lang="js" hidden><code><span class="c-com">// 浏览器 / Node.js 18+ 均可运行；GET 简单请求无需预检</span>
 <span class="c-key">const</span> params = <span class="c-key">new</span> URLSearchParams({ ip: <span class="c-str">'180.124.145.74'</span>, source: <span class="c-str">'githup'</span> });
 <span class="c-key">const</span> res = <span class="c-key">await</span> fetch(
-  <span class="c-str">'https://app.ipdatacloud.com/v2/githup_query?'</span> + params
+  <span class="c-str">'https://app.ipdatacloud.com/v2/mcp_query?'</span> + params
 );
 <span class="c-key">const</span> { code, data, msg } = <span class="c-key">await</span> res.json();
 
-<span class="c-key">if</span> (code === <span class="c-num">0</span>) {
+<span class="c-key">if</span> (code === <span class="c-num">200</span>) {
   console.log(data.country, data.province, data.city, data.asn);
 } <span class="c-key">else</span> {
   console.error(<span class="c-str">'查询失败：'</span>, msg);
@@ -743,21 +743,21 @@ curl -X POST "https://app.ipdatacloud.com/v2/githup_query" \
 <pre class="code-block" data-lang="py" hidden><code><span class="c-com"># pip install requests</span>
 <span class="c-key">import</span> requests
 
-url = <span class="c-str">"https://app.ipdatacloud.com/v2/githup_query"</span>
+url = <span class="c-str">"https://app.ipdatacloud.com/v2/mcp_query"</span>
 params = {<span class="c-str">"ip"</span>: <span class="c-str">"180.124.145.74"</span>, <span class="c-str">"source"</span>: <span class="c-str">"githup"</span>}
 
 resp = requests.get(url, params=params, timeout=<span class="c-num">5</span>)
 resp.raise_for_status()
 result = resp.json()
 
-<span class="c-key">if</span> result.get(<span class="c-str">"code"</span>) == <span class="c-num">0</span>:
+<span class="c-key">if</span> result.get(<span class="c-str">"code"</span>) == <span class="c-num">200</span>:
     data = result[<span class="c-str">"data"</span>]
     <span class="c-key">print</span>(data[<span class="c-str">"country"</span>], data[<span class="c-str">"province"</span>], data[<span class="c-str">"city"</span>], data[<span class="c-str">"asn"</span>])
 <span class="c-key">else</span>:
     <span class="c-key">print</span>(<span class="c-str">"查询失败："</span>, result.get(<span class="c-str">"msg"</span>))</code></pre>
         </div>
 
-        <p class="code-note"><strong>说明：</strong><code>source</code> 为请求来源标识，本仓库固定使用 <code>githup</code>。页面以 GET 查询字符串发起请求，接口返回 <code>Access-Control-Allow-Origin: *</code>，浏览器可直接读取；服务端脚本可用 POST 表单或 JSON 提交相同参数。响应以 <code>code</code> 为 0 判定成功，失败时直接展示 <code>msg</code>；业务结果只看 <code>code</code>，不以 HTTP 状态码判断。接口为 HTTPS 地址，页面与脚本均可直接调用；调用频率按接口配额控制。响应 <code>data</code> 中的空字符串为字段占位值，接口状态以 <code>code</code> 为准。</p>
+        <p class="code-note"><strong>说明：</strong><code>source</code> 为请求来源标识，支持 <code>githup</code> 与 <code>mcp_service</code>，本仓库固定使用 <code>githup</code>。页面以 GET 查询字符串发起请求，接口返回 <code>Access-Control-Allow-Origin: *</code>，浏览器可直接读取；服务端脚本可用 POST 表单或 JSON 提交相同参数。响应以 <code>code</code> 为 200 判定成功，其余为失败并直接展示 <code>msg</code>；业务结果只看 <code>code</code>，不以 HTTP 状态码判断。接口为 HTTPS 地址，页面与脚本均可直接调用；调用频率按接口配额控制。响应 <code>data</code> 中的空字符串为字段占位值，接口状态以 <code>code</code> 为准。</p>
       </div>
     </section>
 
@@ -784,12 +784,12 @@ const OFFICIAL_SITE = 'https://www.ipdatacloud.com/?utm-source=github&utm-keywor
 
 /* =========================================================================
  * 【接口配置 · 唯一替换点】
- * 接口：GET /v2/githup_query?ip=<IP>&source=githup，响应 { code, msg, data }
+ * 接口：GET /v2/mcp_query?source=githup&ip=<IP>，响应 { code, msg, data }
  * 免费查询接口（免 API Key）；接口地址集中在 API_CONFIG.endpoint 维护。
- * source 为请求来源标识，本仓库使用 githup。
+ * source 为请求来源标识，支持 githup 与 mcp_service，本仓库使用 githup。
  * ========================================================================= */
 const API_CONFIG = {
-  endpoint: 'https://app.ipdatacloud.com/v2/githup_query',
+  endpoint: 'https://app.ipdatacloud.com/v2/mcp_query',
   source: 'githup',
   timeoutMs: 8000
 };
@@ -804,12 +804,12 @@ function buildRequest(ip){
   };
 }
 
-/* 响应归一化：成功 code 0，其余按失败处理 */
+/* 响应归一化：成功 code 200，其余按失败处理 */
 function normalizeResponse(payload){
   const body = payload || {};
   const code = body.code;
-  /* 口径：0 成功、非 0 失败 */
-  const ok = code === 0 || code === '0';
+  /* 口径：200 成功、其余失败 */
+  const ok = code === 200 || code === '200';
   return {
     ok: ok,
     code: (code === undefined || code === null) ? '' : code,
@@ -842,9 +842,9 @@ const FIELD_GROUPS = [
       { key:'longitude',       label:'经度',        type:'string', desc:'地理经度，可用于地图定位展示' },
       { key:'latitude',        label:'纬度',        type:'string', desc:'地理纬度，可用于地图定位展示' },
       { key:'elevation',       label:'海拔',        type:'string', desc:'该位置的海拔高度' },
-      { key:'area_code',       label:'电话区号',    type:'string', desc:'所在地电话区号' },
+      { key:'area_code',       label:'行政区划代码', type:'string', desc:'所在地行政区划代码' },
       { key:'zip_code',        label:'邮政编码',    type:'string', desc:'所在地邮政编码' },
-      { key:'city_code',       label:'城市代码',    type:'string', desc:'城市级区域编码' },
+      { key:'city_code',       label:'电话区号',     type:'string', desc:'所在地电话区号' },
       { key:'weather_station', label:'气象站编号',  type:'string', desc:'就近气象观测站编号' },
       { key:'time_zone',       label:'时区',        type:'string', desc:'IANA 时区标识，如 Asia/Shanghai' }
     ]
