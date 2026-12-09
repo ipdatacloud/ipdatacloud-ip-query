@@ -2,6 +2,8 @@
 
 基于 **IP数据云** IP归属地查询的免费查询API接口。输入 IPv4 / IPv6 地址，即可查看该 IP 的大洲、国家、省市、运营商、经纬度、时区等归属地数据。接口免 API Key，打开即可查询。
 
+**免费IP归属地查询API在线试用：https://ipdatacloud.github.io/ipdatacloud-ip-query/**
+
 [访问 IP数据云官网](https://www.ipdatacloud.com/?utm-source=github\&utm-keyword=?5756)
 
 ## 一、这个仓库是什么
