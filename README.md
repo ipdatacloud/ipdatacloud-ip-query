@@ -10,7 +10,7 @@
 
 一个**打开就能用的API查询工具**，不是 SDK，也不是需要构建的前端工程。
 
-- **免 Key**：查询走免费接口 `https://app.ipdatacloud.com/v2/githup_query`，用 `source` 标识来源，不需要注册或申请 Key。
+- **免 Key**：查询走免费接口 `https://app.ipdatacloud.com/v2/mcp_query?source=githup&ip=xxx.xxx.xxx.xxx`，用 `source` 标识来源，不需要注册或申请 Key。
 - **面向开发者**：既能快速查一个 IP 的归属地，也可作为接入接口的最小调用参照，页内附 cURL / JavaScript / Python 三种示例与一键复制。
 - **数据边界**：IP 归属地是网络注册与路由层面的推断结果，不代表设备物理位置；区域编码、海拔、气象站、时区等字段为区域级参考值。
 - **零构建**：`IP地址在线查询API` 内联了全部 HTML / CSS / JavaScript，可直接托管在任意静态站点。
@@ -62,8 +62,9 @@ python -m http.server 8080
 
 ```js
 const API_CONFIG = {
-  endpoint: 'https://app.ipdatacloud.com/v2/githup_query',
+  endpoint: 'https://app.ipdatacloud.com/v2/mcp_query',
   source: 'githup',
+  ip: 8.8.8.8
   timeoutMs: 8000
 };
 ```
